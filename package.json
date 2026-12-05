@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "test": "tsx --test tests/*.test.ts",
     "seed": "tsx scripts/seed.ts",
+    "content:upsert": "tsx scripts/upsert-content.ts",
     "excel:sync": "tsx scripts/excel-sync.ts",
     "emulators": "firebase emulators:start --project demo-pickthemap --import=.emulator-data --export-on-exit=.emulator-data",
     "test:flow": "tsx scripts/verify-flow.ts",
