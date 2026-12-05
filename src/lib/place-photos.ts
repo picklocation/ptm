@@ -670,6 +670,24 @@ export const placePhotos: PlacePhoto[] = [
     licence: "CC BY-SA 3.0",
     page: "https://commons.wikimedia.org/wiki/File:Sunset_at_Galle_Face_Colombo.JPG",
   },
+  {
+    key: "baku-maiden-tower",
+    alt: "The Maiden Tower, a 12th-century stone tower in the Old City of Baku, Azerbaijan",
+    match: ["maiden tower", "giz galasi", "qiz qalasi"],
+    source: "Wikimedia Commons",
+    author: "MehsetiHuseynova",
+    licence: "CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Q%C4%B1z_Qalas%C4%B1.jpg",
+  },
+  {
+    key: "batu-caves",
+    alt: "The golden Lord Murugan statue beside the steps up to Batu Caves, near Kuala Lumpur",
+    match: ["batu caves", "murugan statue"],
+    source: "Wikimedia Commons",
+    author: "Shesmax",
+    licence: "CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Batu_Caves,_Lord_Murugan_Statue._2019-12-01_10-49-53.jpg",
+  },
   // PLACE-PHOTOS-END
 ];
 export const placePhotoUrl = (photo: PlacePhoto) =>
