@@ -577,6 +577,42 @@ export const placePhotos: PlacePhoto[] = [
     licence: "CC BY-SA 3.0 de",
     page: "https://commons.wikimedia.org/wiki/File:Obermarkt-1-Mittenwald-JR-E-6259-2022-08-14.jpg",
   },
+  {
+    key: "baku",
+    alt: "Icheri Sheher, the walled old city of Baku, Azerbaijan",
+    match: ["baku", "icheri sheher", "icherisheher", "azerbaijan"],
+    source: "Wikimedia Commons",
+    author: "Matti Blume",
+    licence: "CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Icheri_Sheher,_Baku_(P1090263).jpg",
+  },
+  {
+    key: "tbilisi",
+    alt: "Old Tbilisi and the Bridge of Peace seen from Narikala Fortress",
+    match: ["tbilisi", "narikala"],
+    source: "Wikimedia Commons",
+    author: "Marcin Konsek",
+    licence: "CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:2014_Tbilisi,_Widoki_z_Twierdzy_Narikala_(36).jpg",
+  },
+  {
+    key: "gudauri",
+    alt: "Snow-covered ski slopes and the Caucasus mountains at Gudauri, Georgia",
+    match: ["gudauri"],
+    source: "Wikimedia Commons",
+    author: "rugbyxm (stitched by Marku1988)",
+    licence: "CC BY 2.0",
+    page: "https://commons.wikimedia.org/wiki/File:Gudauri_(1P).jpg",
+  },
+  {
+    key: "sighnaghi",
+    alt: "The town wall of Sighnaghi overlooking the Kakheti plains, Georgia",
+    match: ["sighnaghi", "signagi", "kakheti"],
+    source: "Wikimedia Commons",
+    author: "Sergey Sebelev",
+    licence: "CC BY-SA 4.0",
+    page: "https://commons.wikimedia.org/wiki/File:Sighnaghi_town_wall_(Georgia).jpg",
+  },
   // PLACE-PHOTOS-END
 ];
 export const placePhotoUrl = (photo: PlacePhoto) =>
