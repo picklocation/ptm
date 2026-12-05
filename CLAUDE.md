@@ -21,6 +21,7 @@ PickTheMap is an enquiry-first travel website (custom international holidays, In
 ## Branches and deployment (updated 15 November 2026)
 
 - `prod` is the live line (updated 23 November 2026): the live site contains what is merged there, and `codex/migrate-supabase`, used until 18 November, no longer exists on GitHub. The owner's "merge" means fast-forwarding `prod`, which publishes to the live site within about a minute; never push to `prod` without that instruction. Commit IDs from before 18 November were rewritten (same files).
+- **Vercel's Production Branch must stay set to `prod`** (Project Settings → Environments → Production → Branch Tracking). On 5 December 2026 this was found set to the deleted `codex/migrate-supabase` branch, so three fast-forwards to `prod` that day built successfully but stayed Preview-only and never reached `www.pickthemap.in` (new images 404'd for ~2.5 hours) until manually promoted and the setting corrected. If pushes to `prod` stop appearing live within a minute, check this setting first before assuming the code is at fault.
 - The public site is `https://www.pickthemap.in` and the staff portal is `/adminportal`. `SITE_URL` must equal that origin or logins, uploads and enquiries are refused.
 - `codex/build-pickthemap` is the older Firebase version. It contains a merged-then-reverted mobile PR whose net effect is nil. There is no `main`.
 - `mobile-first-ui-and-tests` holds that reverted mobile/Playwright work. It was never ported to the Supabase branch. Do not merge it without the owner's decision.
