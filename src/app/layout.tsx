@@ -10,6 +10,7 @@ import "@fontsource/plus-jakarta-sans/800.css";
 import "./globals.css";
 import { Header } from "@/components/header";
 import { demoEnabled, catalogueState } from "@/lib/store";
+import { gtmEnabled, gtmScript, gtmNoscript } from "@/lib/gtm";
 export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
   return {
@@ -33,9 +34,17 @@ export default async function Layout({
 }: {
   children: React.ReactNode;
 }) {
+  const gtm = gtmEnabled();
   return (
     <html lang="en">
+      {/* Google Tag Manager: as high in <head> as possible, per Google. */}
+      {gtm && (
+        <head>
+          <script dangerouslySetInnerHTML={{ __html: gtmScript }} />
+        </head>
+      )}
       <body>
+        {gtm && <noscript dangerouslySetInnerHTML={{ __html: gtmNoscript }} />}
         <a href="#main" className="skip-link">
           Skip to content
         </a>
