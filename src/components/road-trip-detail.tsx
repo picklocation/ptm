@@ -16,6 +16,8 @@ import type { Content } from "@/lib/types";
 import { publicAsset, skipOptimizer } from "@/lib/assets";
 import { PriceFigure } from "./ui";
 import { RouteMap } from "./route-map";
+import { RelatedTrips } from "./related-trips";
+import type { RelatedLink } from "@/lib/related";
 
 // Detail layout for self-drive packages that carry route stops. Everything
 // shown comes from the package record; empty sections are left out.
@@ -23,10 +25,12 @@ export function RoadTripDetail({
   item,
   href,
   whatsapp,
+  related = [],
 }: {
   item: Content;
   href: string;
   whatsapp: boolean;
+  related?: RelatedLink[];
 }) {
   const stops = item.routeStops || [];
   const countries = item.countries || [];
@@ -304,6 +308,7 @@ export function RoadTripDetail({
               </div>
             </section>
           )}
+          <RelatedTrips links={related} />
         </div>
         <aside className="enquiry-aside">
           <p className="eyebrow">Ready when you are</p>

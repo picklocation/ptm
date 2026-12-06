@@ -20,6 +20,7 @@ import {
 import { visaGuides } from "@/lib/visa-guides";
 import { Footer } from "@/components/footer";
 import { pageMeta, HOME_SEO } from "@/lib/seo";
+import { siteSchema, jsonLd } from "@/lib/schema";
 import { CatalogueStatus } from "@/components/catalogue-status";
 import { inCollection } from "@/lib/classification";
 import { placePhoto, placePhotoUrl } from "@/lib/place-photos";
@@ -182,6 +183,18 @@ export default async function Home() {
   );
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: jsonLd(
+            siteSchema(
+              new URL(process.env.SITE_URL || "http://localhost:3000").origin,
+              s.whatsapp,
+              s.instagram,
+            ),
+          ),
+        }}
+      />
       <main id="main">
         <section className="hero-wrap">
           <div className="hero">

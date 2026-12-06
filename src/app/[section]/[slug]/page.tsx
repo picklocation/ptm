@@ -1,3 +1,5 @@
+import { RelatedTrips } from "@/components/related-trips";
+import { relatedTrips } from "@/lib/related";
 import { RoadTripDetail } from "@/components/road-trip-detail";
 import { publicAsset, imageVariant, skipOptimizer } from "@/lib/assets";
 import Image from "next/image";
@@ -69,6 +71,7 @@ export default async function Detail({
   const selfDrive = item.kind === "road-trip" && !!item.routeStops?.length;
   const whatsappEnabled =
     (item.kind === "resort" || selfDrive) && !!(await settings()).whatsapp;
+  const related = relatedTrips(item, all);
   const href = `/plan-my-trip?item=${encodeURIComponent(item.id)}&destination=${encodeURIComponent(item.location)}&kind=${item.kind === "destination" ? "holiday" : item.kind}`;
   return (
     <>
@@ -93,7 +96,12 @@ export default async function Detail({
           <span>{item.title}</span>
         </div>
         {selfDrive ? (
-          <RoadTripDetail item={item} href={href} whatsapp={whatsappEnabled} />
+          <RoadTripDetail
+            item={item}
+            href={href}
+            whatsapp={whatsappEnabled}
+            related={related}
+          />
         ) : (
           <>
             <div className="detail-hero">
@@ -239,6 +247,7 @@ export default async function Detail({
                     <CheckList items={item.exclusions} />
                   </section>
                 )}
+                <RelatedTrips links={related} />
                 {item.price && (
                   <section className="detail-section">
                     <h2>Pricing notes</h2>

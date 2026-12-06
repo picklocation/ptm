@@ -185,3 +185,10 @@ At the owner's request, photo uploads have no restriction on pixel size or aspec
 - Unique descriptions for the Wayanad, Munnar, Vagamon, Ooty, Kodaikanal and Vattavada stay listings; other stay listings get a short generic one.
 - No prices, itineraries, package text, URLs or indexability settings changed.
 
+
+## SEO Phase 3 (simplified) — branch `claude/seo-phase-3`, not merged
+
+- Permanent redirects (HTTP 308): `/kerala-resorts` → `/resorts-and-stays`; `/kerala-resorts/:slug` → `/resorts-and-villas/:slug` (`next.config.ts`).
+- "Other durations and options" links (`src/lib/related.ts`, `src/components/related-trips.tsx`): Georgia and Azerbaijan duration variants (matched by slug `georgia-Nd-Nn` / `azerbaijan-Nd-Nn`, the records carry no country field), and DISCOVER Europe ⇄ Euro Drive. Hidden-from-search pages are still linked; sample records and prices are never shown.
+- Homepage-only Organization + WebSite JSON-LD (`src/lib/schema.ts`): name, URL, logo `/images/pickthemap-icon.png`, WhatsApp number from Site settings as `contactPoint`, Instagram `sameAs` if set. No price, email, address, rating or SearchAction.
+- Breadcrumbs checked, unchanged: Home / section / (stay place) / title on all detail pages. No BreadcrumbList schema added.

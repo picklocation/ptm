@@ -4270,3 +4270,11 @@ body:has(.hero-wrap) .hero-wrap {
 .demo-tag + .demo-tag {
   margin-left: 6px;
 }
+.related-trips {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.related-trips .text-link {
+  white-space: normal;
+}

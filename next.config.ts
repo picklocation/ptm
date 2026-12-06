@@ -16,6 +16,17 @@ const config: NextConfig = {
   async redirects() {
     // The staff portal moved to /adminportal. Keep old bookmarks working.
     return [
+      // Retired Kerala resorts section (301). Old slugs map to the live stay pages.
+      {
+        source: "/kerala-resorts",
+        destination: "/resorts-and-stays",
+        permanent: true,
+      },
+      {
+        source: "/kerala-resorts/:slug",
+        destination: "/resorts-and-villas/:slug",
+        permanent: true,
+      },
       { source: "/admin", destination: "/adminportal", permanent: false },
       {
         source: "/admin/:path*",
