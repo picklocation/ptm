@@ -2,6 +2,8 @@
 // Google Analytics 4 (G-X49R2L6GJ4) is added inside the GTM container, not
 // here, so it is never counted twice. Do not add gtag.js or a GA4 tag to the
 // pages as well.
+import { CONSENT_KEY, CONSENT_VERSION, CONSENT_MAX_AGE_MS } from "./consent";
+
 export const GTM_ID = "GTM-T93HHKJM";
 
 // Consent is configurable by environment variable, so it can follow the
@@ -13,9 +15,11 @@ export const GTM_ID = "GTM-T93HHKJM";
 //                                 default is "granted". Unset = the European
 //                                 Economic Area, the UK and Switzerland, which
 //                                 require opt-in consent. "none" = no regions.
-// Ads storage is denied everywhere because the site runs no ads. The site has
-// no cookie banner yet; when one is added it must call
-// gtag('consent', 'update', ...) and the defaults should gain wait_for_update.
+// Ads storage is denied everywhere because the site runs no ads. The cookie
+// banner (src/components/cookie-consent.tsx) sends the visitor's choice with
+// gtag('consent','update',...) and saves it (src/lib/consent.ts); the script
+// below re-applies a saved choice before the container loads, so a returning
+// visitor's choice always beats the regional default.
 export const EU_UK_CH_REGIONS = [
   "AT",
   "BE",
@@ -97,7 +101,9 @@ export function gtmScript(
 if(/^\\/admin(portal)?(\\/|$)/.test(location.pathname))return;
 window.dataLayer=window.dataLayer||[];
 function gtag(){dataLayer.push(arguments);}
+window.gtag=gtag;
 ${regional}gtag('consent','default',{${base},analytics_storage:'${analytics}'});
+try{var c=JSON.parse(localStorage.getItem('${CONSENT_KEY}')||'null');if(c&&c.v===${CONSENT_VERSION}&&typeof c.analytics==='boolean'&&typeof c.ts==='number'&&c.ts<=Date.now()+60000&&Date.now()-c.ts<${CONSENT_MAX_AGE_MS})gtag('consent','update',{analytics_storage:c.analytics?'granted':'denied'});}catch(e){}
 (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
 new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
 j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=

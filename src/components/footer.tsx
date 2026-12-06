@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Logo } from "./ui";
 import { settings } from "@/lib/store";
+import { gtmEnabled } from "@/lib/gtm";
+import { CookieSettingsLink } from "./cookie-consent";
 export async function Footer() {
   const s = await settings();
   return (
@@ -62,6 +64,7 @@ export async function Footer() {
           <Link href="/privacy">Privacy</Link>
           <Link href="/terms">Terms</Link>
           <Link href="/cancellation">Cancellation</Link>
+          {gtmEnabled() && <CookieSettingsLink />}
         </div>
       </div>
     </footer>

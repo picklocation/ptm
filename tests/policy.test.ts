@@ -48,6 +48,8 @@ test("default policies are complete and make no refund promises", () => {
   assert.match(legalDefaults.privacy, /Google Analytics 4/);
   assert.match(legalDefaults.privacy, /_ga/);
   assert.match(legalDefaults.privacy, /opt-out browser add-on/);
+  assert.match(legalDefaults.privacy, /Cookie settings/);
+  assert.match(legalDefaults.privacy, /Reject all is as easy as Accept all/);
   assert.match(legalDefaults.privacy, /do not use Google advertising features/);
   assert.doesNotMatch(
     legalDefaults.privacy,

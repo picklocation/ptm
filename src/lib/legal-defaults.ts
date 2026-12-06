@@ -7,7 +7,7 @@
 export type PolicyKey = "privacy" | "terms" | "cancellation";
 
 export const legalDefaults: Record<PolicyKey, string> = {
-  privacy: `Last updated: 6 December 2026
+  privacy: `Last updated: 7 December 2026
 
 # Who we are
 PickTheMap plans personalised holidays, including Europe self-drive trips, Indian holidays and Kerala stays. This policy explains what personal information we collect through this website, why we collect it, and the choices you have.
@@ -48,9 +48,11 @@ The analytics cookies last up to two years unless you delete them sooner. Google
 
 Analytics is not loaded on our staff administration pages.
 
-Where the law of your region requires your agreement before analytics cookies are used, as in the European Economic Area, the United Kingdom and Switzerland, we set analytics to off by default for visitors in those regions. We choose these defaults ourselves and may change them.
+A banner on your first visit asks you to Accept all, Reject all or Customize your choice. Reject all is as easy as Accept all, and the website works the same either way. Your choice is saved in your browser (as an entry called ptm_consent in its local storage, which holds your choice and the date) and reused on your next visits for up to twelve months, after which we ask again. You can change or withdraw it at any time with the "Cookie settings" link at the bottom of every page. If you reject analytics, we ask Google Analytics to stop using cookies and we remove any it set earlier.
 
-Your choices: you can block or delete cookies in your browser settings, use your browser's private mode, or install Google's Analytics opt-out browser add-on, available at tools.google.com/dlpage/gaoptout. The website still works if you do. You can also contact us to ask about analytics.
+Where the law of your region requires your agreement before analytics cookies are used, as in the European Economic Area, the United Kingdom and Switzerland, analytics stays off until you accept. For visitors elsewhere, including India, analytics may run from your first visit until you choose Reject all or switch it off in Cookie settings. We choose these defaults ourselves and may change them.
+
+Your other choices: you can also block or delete cookies in your browser settings, use your browser's private mode, or install Google's Analytics opt-out browser add-on, available at tools.google.com/dlpage/gaoptout. The website still works if you do. You can also contact us to ask about analytics.
 
 Apart from analytics, this website uses only the cookies it needs to work. A sign-in cookie is set for our staff when they log in to the administration area.
 
@@ -72,7 +74,7 @@ We may update this policy from time to time. The date at the top shows when it l
 # Contact
 For questions or requests about your information, see our Contact page.`,
 
-  terms: `Last updated: 6 December 2026
+  terms: `Last updated: 7 December 2026
 
 # About these terms
 These terms apply when you use this website and when you ask us to plan a trip. By sending an enquiry you agree to them. Please read them together with our Privacy Policy and Cancellation Policy.
@@ -124,7 +126,7 @@ These terms are governed by the laws of India. Courts in India have jurisdiction
 # Contact
 For questions about these terms, see our Contact page.`,
 
-  cancellation: `Last updated: 6 December 2026
+  cancellation: `Last updated: 7 December 2026
 
 # How cancellations work
 PickTheMap arranges your trip with resorts, airlines, hotels, car rental companies and other booking partners. When you cancel, the cancellation policy of the resort or booking partner involved decides what is charged and what is refunded. We show you that policy in your written quote before you confirm a booking, so you know the charges in advance.

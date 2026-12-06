@@ -8,6 +8,7 @@ import "@fontsource/plus-jakarta-sans/600.css";
 import "@fontsource/plus-jakarta-sans/700.css";
 import "@fontsource/plus-jakarta-sans/800.css";
 import "./globals.css";
+import { CookieConsent } from "@/components/cookie-consent";
 import { Header } from "@/components/header";
 import { demoEnabled, catalogueState } from "@/lib/store";
 import { gtmEnabled, gtmScript, gtmNoscript } from "@/lib/gtm";
@@ -50,6 +51,7 @@ export default async function Layout({
         </a>
         <Header />
         {children}
+        {gtm && <CookieConsent />}
       </body>
     </html>
   );
