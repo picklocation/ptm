@@ -100,3 +100,14 @@ export function filterStays(items: Content[], audience: string, tier: string) {
       (!tier || x.stayTags?.includes(tier as (typeof stayTags)[number])),
   );
 }
+// Destinations that have at least one verified property; only these are
+// worth indexing or listing in the sitemap.
+export function stayDestinationsWithStays(items: Content[]) {
+  return [
+    ...new Set(
+      items
+        .filter((x) => isVerifiedStay(x) && x.stayDestinationSlug)
+        .map((x) => stayDestinationKey(x.stayDestinationSlug!)),
+    ),
+  ];
+}

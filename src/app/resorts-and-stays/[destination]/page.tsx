@@ -3,6 +3,7 @@ import { notFound, permanentRedirect } from "next/navigation";
 import { publicContent } from "@/lib/store";
 import {
   stayDestinations,
+  stayDestinationsWithStays,
   staysForDestination,
   stayDestinationKey,
 } from "@/lib/stays";
@@ -13,14 +14,20 @@ export const dynamic = "force-dynamic";
 type Props = { params: Promise<{ destination: string }> };
 export async function generateMetadata({ params }: Props) {
   const { destination } = await params;
-  const place = stayDestinations(await publicContent()).find(
+  const items = await publicContent();
+  const place = stayDestinations(items).find(
     (x) => x.slug === stayDestinationKey(destination),
+  );
+  const hasStays = stayDestinationsWithStays(items).includes(
+    stayDestinationKey(destination),
   );
   return {
     title: place ? `${place.name} Resorts & Stays` : "Destination not found",
     alternates: {
       canonical: `/resorts-and-stays/${stayDestinationKey(destination)}`,
     },
+    // No verified property yet: a near-empty page stays out of search.
+    ...(hasStays ? {} : { robots: { index: false, follow: true } }),
   };
 }
 export default async function StayDestinationPage({ params }: Props) {

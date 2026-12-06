@@ -63,3 +63,25 @@ test("publishing rejects unverified and sample directory properties; new fields 
   );
   assert.ok(!publishErrors(valid).some((s) => /Verify|Sample/.test(s)));
 });
+
+test("only destinations with a verified property count as having stays", async () => {
+  const { stayDestinationsWithStays } = await import("../src/lib/stays");
+  const stay = (over: object) =>
+    ({
+      kind: "resort",
+      status: "published",
+      demo: false,
+      propertyVerified: true,
+      stayDestinationSlug: "Kozhikode",
+      ...over,
+    }) as never;
+  assert.deepEqual(stayDestinationsWithStays([stay({})]), ["calicut"]);
+  assert.deepEqual(
+    stayDestinationsWithStays([
+      stay({ demo: true }),
+      stay({ propertyVerified: false }),
+      stay({ status: "draft" }),
+    ]),
+    [],
+  );
+});

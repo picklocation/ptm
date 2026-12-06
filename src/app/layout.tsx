@@ -10,7 +10,7 @@ import "@fontsource/plus-jakarta-sans/800.css";
 import "./globals.css";
 import { CookieConsent } from "@/components/cookie-consent";
 import { Header } from "@/components/header";
-import { demoEnabled, catalogueState } from "@/lib/store";
+import { catalogueState } from "@/lib/store";
 import { gtmEnabled, gtmScript, gtmNoscript } from "@/lib/gtm";
 export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
@@ -24,7 +24,6 @@ export async function generateMetadata(): Promise<Metadata> {
       "Personalised holidays, scenic Europe road trips and beautiful Kerala stays. Pick the place. We’ll plan the way.",
     robots:
       process.env.VERCEL_ENV === "production" &&
-      !(await demoEnabled()) &&
       !(await catalogueState()).unavailable
         ? { index: true, follow: true }
         : { index: false, follow: false },

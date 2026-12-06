@@ -45,6 +45,7 @@ const destinationCaptions: Record<string, string> = {
   Nepal: "Himalayan trails & valleys",
   "South India": "Hill stays & coastal escapes",
 };
+export const metadata = { alternates: { canonical: "/" } };
 export const dynamic = "force-dynamic";
 export default async function Home() {
   const [items, s] = await Promise.all([publicContent(), settings()]);

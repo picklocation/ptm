@@ -165,3 +165,9 @@ At the owner's request, photo uploads have no restriction on pixel size or aspec
 - Footer link "Cookie settings" (only where GTM loads) reopens the dialog. Privacy text updated.
 - For legal review: India-granted-by-default before a choice; twelve-month expiry; that the banner is shown to every visitor regardless of region; wording of the privacy text. Not legal advice.
 
+### 7 December 2026: SEO phase 1 (branch `claude/seo-phase-1`, not merged)
+- `robots.txt` allows crawling in production (admin, adminportal, api, preview stay blocked) and disallows everything elsewhere; the samples switch no longer affects it.
+- Sitemap lists the fixed pages and published non-sample records; sample records, `/south-asia` and `/kerala-resorts` are not listed; Resorts & Stays pages only for destinations with a verified property.
+- Site-wide `noindex` now applies only outside production or when the catalogue is unavailable; sample detail pages keep their own `noindex`; all `/adminportal` pages are `noindex`; Resorts & Stays pages with no verified property are `noindex, follow`; homepage has a canonical tag.
+- No URLs renamed, no page content changed. Plan saved as `docs/SEO-PLAN.md`.
+

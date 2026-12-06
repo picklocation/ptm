@@ -2,14 +2,19 @@ import { imageVariant, skipOptimizer } from "@/lib/assets";
 import Link from "next/link";
 import Image from "next/image";
 import { publicContent } from "@/lib/store";
-import { stayDestinations } from "@/lib/stays";
+import { stayDestinations, stayDestinationsWithStays } from "@/lib/stays";
 import { Footer } from "@/components/footer";
 import { CatalogueStatus } from "@/components/catalogue-status";
 export const dynamic = "force-dynamic";
-export const metadata = {
-  title: "Resorts & Stays",
-  alternates: { canonical: "/resorts-and-stays" },
-};
+export async function generateMetadata() {
+  // No verified stay yet means a near-empty page: keep it out of search.
+  const empty = stayDestinationsWithStays(await publicContent()).length === 0;
+  return {
+    title: "Resorts & Stays",
+    alternates: { canonical: "/resorts-and-stays" },
+    ...(empty ? { robots: { index: false, follow: true } } : {}),
+  };
+}
 export default async function StaysHome() {
   const places = stayDestinations(await publicContent());
   return (
