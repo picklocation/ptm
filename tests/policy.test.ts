@@ -43,7 +43,13 @@ test("default policies are complete and make no refund promises", () => {
   assert.match(legalDefaults.cancellation, /after we receive/);
   // The privacy text matches how the website works.
   assert.match(legalDefaults.privacy, /Supabase/);
-  assert.match(
+  // Analytics is disclosed, and advertising use is ruled out.
+  assert.match(legalDefaults.privacy, /Google Tag Manager/);
+  assert.match(legalDefaults.privacy, /Google Analytics 4/);
+  assert.match(legalDefaults.privacy, /_ga/);
+  assert.match(legalDefaults.privacy, /opt-out browser add-on/);
+  assert.match(legalDefaults.privacy, /do not use Google advertising features/);
+  assert.doesNotMatch(
     legalDefaults.privacy,
     /do not use advertising or analytics cookies/,
   );

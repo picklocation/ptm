@@ -40,7 +40,7 @@ export default async function Layout({
       {/* Google Tag Manager: as high in <head> as possible, per Google. */}
       {gtm && (
         <head>
-          <script dangerouslySetInnerHTML={{ __html: gtmScript }} />
+          <script dangerouslySetInnerHTML={{ __html: gtmScript() }} />
         </head>
       )}
       <body>

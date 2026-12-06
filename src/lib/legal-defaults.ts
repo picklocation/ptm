@@ -1,13 +1,13 @@
 // Policy text shown until the owner writes their own in Admin → Site
 // settings. Written for PickTheMap's actual setup: an enquiry-only website,
-// no online payments, no analytics, hosting on Vercel, data in Supabase
+// no online payments, Google Tag Manager and Google Analytics 4, hosting on Vercel, data in Supabase
 // (Singapore). It makes no promise of refund percentages or time limits.
 // It is general information, not legal advice; the owner should have it
 // reviewed before relying on it.
 export type PolicyKey = "privacy" | "terms" | "cancellation";
 
 export const legalDefaults: Record<PolicyKey, string> = {
-  privacy: `Last updated: 18 November 2026
+  privacy: `Last updated: 6 December 2026
 
 # Who we are
 PickTheMap plans personalised holidays, including Europe self-drive trips, Indian holidays and Kerala stays. This policy explains what personal information we collect through this website, why we collect it, and the choices you have.
@@ -16,6 +16,7 @@ PickTheMap plans personalised holidays, including Europe self-drive trips, India
 - Details you send in an enquiry: your name, phone number, email address, the destination and dates you are considering, and how many people are travelling.
 - Details you share later while we plan your trip, by phone, email or WhatsApp, such as passport or driving licence details needed for bookings.
 - Basic technical information that our hosting provider records when you visit, such as your IP address and browser type, used for security and to keep the website running.
+- Website usage information collected by Google Analytics, described under Cookies and analytics below. It does not include the details you type into the enquiry form.
 
 We do not ask for payment card details on this website, and no payments are taken here.
 
@@ -24,6 +25,7 @@ We do not ask for payment card details on this website, and no payments are take
 - To contact you about that enquiry by phone, email or WhatsApp.
 - To book the services you confirm with us, such as hotels, flights and car rental, which means sharing the details those suppliers need.
 - To keep the website secure and prevent spam and misuse.
+- To understand how visitors use the website, such as which pages are viewed, so we can improve it.
 - To meet legal, tax and accounting obligations.
 
 We do not sell your personal information. We send marketing messages only if you have asked for them.
@@ -31,13 +33,26 @@ We do not sell your personal information. We send marketing messages only if you
 # Who we share it with
 - Travel suppliers such as hotels, airlines, car rental companies and local partners, only as far as needed to arrange the services you confirm.
 - The service providers that run this website: Vercel for hosting and Supabase for our database, which is hosted in Singapore. They process information on our behalf.
+- Google, which provides Google Tag Manager and Google Analytics 4 and receives the usage information described under Cookies and analytics.
 - WhatsApp, if you choose to continue your enquiry there. Messages sent through WhatsApp are handled by WhatsApp under its own terms.
 - Authorities, where the law requires it.
 
 Because some of these providers operate outside India, your information may be stored or processed outside India.
 
-# Cookies
-This website uses only the cookies it needs to work. A sign-in cookie is set for our staff when they log in to the administration area. We do not use advertising or analytics cookies.
+# Cookies and analytics
+We use Google Tag Manager to load Google Analytics 4, a web analytics service from Google. Together they help us see how the website is used so we can improve it.
+
+When analytics is active, Google Analytics sets cookies in your browser (named _ga and _ga_ followed by an identifier) that give your browser a random identifier and keep track of a visit. Google Analytics receives information such as the pages you view, when and for how long, the address of the page that referred you, your approximate location (country or city), and your device, browser and screen details. Because your browser connects to Google to send this, Google also receives your IP address as part of that connection. We do not send your name, phone number or email address to Google Analytics, and we do not use Google advertising features, advertising cookies or remarketing.
+
+The analytics cookies last up to two years unless you delete them sooner. Google acts as a service provider for us and may process this information on servers outside India, under Google's own terms and privacy policy at policies.google.com.
+
+Analytics is not loaded on our staff administration pages.
+
+Where the law of your region requires your agreement before analytics cookies are used, as in the European Economic Area, the United Kingdom and Switzerland, we set analytics to off by default for visitors in those regions. We choose these defaults ourselves and may change them.
+
+Your choices: you can block or delete cookies in your browser settings, use your browser's private mode, or install Google's Analytics opt-out browser add-on, available at tools.google.com/dlpage/gaoptout. The website still works if you do. You can also contact us to ask about analytics.
+
+Apart from analytics, this website uses only the cookies it needs to work. A sign-in cookie is set for our staff when they log in to the administration area.
 
 # How long we keep it
 We keep enquiry and booking details for as long as we need them to deal with your request, answer questions about your trip, and meet legal obligations. After that we delete or anonymise them.
@@ -57,7 +72,7 @@ We may update this policy from time to time. The date at the top shows when it l
 # Contact
 For questions or requests about your information, see our Contact page.`,
 
-  terms: `Last updated: 18 November 2026
+  terms: `Last updated: 6 December 2026
 
 # About these terms
 These terms apply when you use this website and when you ask us to plan a trip. By sending an enquiry you agree to them. Please read them together with our Privacy Policy and Cancellation Policy.
@@ -109,7 +124,7 @@ These terms are governed by the laws of India. Courts in India have jurisdiction
 # Contact
 For questions about these terms, see our Contact page.`,
 
-  cancellation: `Last updated: 18 November 2026
+  cancellation: `Last updated: 6 December 2026
 
 # How cancellations work
 PickTheMap arranges your trip with resorts, airlines, hotels, car rental companies and other booking partners. When you cancel, the cancellation policy of the resort or booking partner involved decides what is charged and what is refunded. We show you that policy in your written quote before you confirm a booking, so you know the charges in advance.
