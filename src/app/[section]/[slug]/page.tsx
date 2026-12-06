@@ -14,6 +14,7 @@ import { CatalogueStatus } from "@/components/catalogue-status";
 import { paths, sectionLabels } from "@/lib/types";
 import { Price, CheckList, TripCard } from "@/components/ui";
 import { Footer } from "@/components/footer";
+import { contentRobots } from "@/lib/seo";
 export const dynamic = "force-dynamic";
 export async function generateMetadata({
   params,
@@ -33,7 +34,7 @@ export async function generateMetadata({
         : "Not found"),
     description: item?.seoDescription || item?.summary,
     alternates: { canonical: `/${section}/${slug}` },
-    robots: item?.demo ? { index: false, follow: false } : undefined,
+    robots: contentRobots(item),
   };
 }
 export default async function Detail({

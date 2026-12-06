@@ -35,6 +35,9 @@ export type Content = {
   stayDestination?: boolean;
   stayDestinationSlug?: string;
   propertyVerified?: boolean;
+  // Owner control, separate from `demo`: keeps this page out of search
+  // (noindex, follow) and out of the sitemap. Takes effect when published.
+  hideFromSearch?: boolean;
   stayTags?: (typeof import("./stays").stayTags)[number][];
   state?: string;
   locations?: string[];

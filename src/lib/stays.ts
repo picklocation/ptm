@@ -111,3 +111,16 @@ export function stayDestinationsWithStays(items: Content[]) {
     ),
   ];
 }
+// A stay listing page is hidden from search when the owner has set "Hide from
+// search" on its destination record. Pass every published record (samples
+// included) so switching samples off cannot silently re-expose the page.
+export function stayDestinationHidden(all: Content[], slug: string) {
+  const key = stayDestinationKey(slug);
+  return all.some(
+    (x) =>
+      x.kind === "destination" &&
+      x.status === "published" &&
+      x.hideFromSearch === true &&
+      stayDestinationKey(x.slug) === key,
+  );
+}

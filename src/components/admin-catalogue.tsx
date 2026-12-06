@@ -106,6 +106,9 @@ export function AdminCatalogue({ items }: { items: Content[] }) {
                 <td>
                   <Link href={`/adminportal/content/${c.id}`}>{c.title}</Link>
                   {c.demo && <span className="demo-tag">Sample</span>}
+                  {c.hideFromSearch && (
+                    <span className="demo-tag">Hidden from search</span>
+                  )}
                 </td>
                 <td>
                   {[c.country, c.state].filter(Boolean).join(" · ")}

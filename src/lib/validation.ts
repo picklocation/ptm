@@ -100,6 +100,7 @@ export const contentSchema = z.object({
     .max(160)
     .optional(),
   propertyVerified: z.boolean().optional(),
+  hideFromSearch: z.boolean().optional(),
   stayTags: z
     .array(z.enum(["Couples", "Families", "Budget", "Premium", "Luxury"]))
     .max(5)

@@ -71,3 +71,81 @@ test("Resorts & Stays pages are listed only once a verified stay exists", () => 
   assert.ok(urls.includes("https://x.in/resorts-and-stays"));
   assert.ok(urls.includes("https://x.in/resorts-and-stays/wayanad"));
 });
+
+test("Hide from search is separate from the sample flag", async () => {
+  const { contentRobots } = await import("../src/lib/seo");
+  assert.equal(contentRobots(item("a", "holiday", false)), undefined);
+  assert.deepEqual(contentRobots({ demo: true }), {
+    index: false,
+    follow: false,
+  });
+  assert.deepEqual(contentRobots({ hideFromSearch: true }), {
+    index: false,
+    follow: true,
+  });
+  // A sample that is also hidden keeps the stricter sample behaviour.
+  assert.deepEqual(contentRobots({ demo: true, hideFromSearch: true }), {
+    index: false,
+    follow: false,
+  });
+});
+test("hidden records are left out of the sitemap, others stay", () => {
+  const hidden = {
+    ...item("georgia-5d-4n", "holiday", false),
+    hideFromSearch: true,
+  } as Content;
+  const urls = sitemapEntries(
+    "https://x.in",
+    [hidden, item("georgia-4d-3n", "holiday", false)],
+    [],
+  ).map((e) => e.url);
+  assert.ok(!urls.some((u) => u.includes("georgia-5d-4n")));
+  assert.ok(urls.includes("https://x.in/holidays/georgia-4d-3n"));
+});
+test("the flag survives validation and works for every kind", async () => {
+  const { contentSchema } = await import("../src/lib/validation");
+  const { seedContent } = await import("../src/lib/seed-data");
+  for (const kind of [
+    "holiday",
+    "road-trip",
+    "destination",
+    "resort",
+  ] as const) {
+    const base = seedContent.find((x) => x.kind === kind)!;
+    const parsed = contentSchema.parse({ ...base, hideFromSearch: true });
+    assert.equal(parsed.hideFromSearch, true, kind);
+    assert.equal(contentSchema.parse(base).hideFromSearch, undefined, kind);
+    assert.deepEqual(await contentRobotsFor(parsed), {
+      index: false,
+      follow: !base.demo,
+    });
+  }
+});
+async function contentRobotsFor(c: {
+  demo: boolean;
+  hideFromSearch?: boolean;
+}) {
+  return (await import("../src/lib/seo")).contentRobots(c);
+}
+test("a stay listing is hidden by its destination record, samples included", async () => {
+  const { stayDestinationHidden } = await import("../src/lib/stays");
+  const rec = (over: object) =>
+    ({
+      kind: "destination",
+      status: "published",
+      slug: "munnar",
+      hideFromSearch: true,
+      demo: true,
+      ...over,
+    }) as Content;
+  assert.equal(stayDestinationHidden([rec({})], "munnar"), true);
+  assert.equal(
+    stayDestinationHidden([rec({ slug: "kolukkumalai" })], "kulukkumala"),
+    true,
+  );
+  assert.equal(
+    stayDestinationHidden([rec({ hideFromSearch: false })], "munnar"),
+    false,
+  );
+  assert.equal(stayDestinationHidden([rec({})], "ooty"), false);
+});

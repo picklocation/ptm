@@ -88,6 +88,7 @@ const contentSummary = [
   "collections",
   "stayDestinationSlug",
   "propertyVerified",
+  "hideFromSearch",
 ]
   .map((key) => `${key}:data->${key}`)
   .join(",");

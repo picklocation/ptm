@@ -4267,3 +4267,6 @@ body:has(.hero-wrap) .hero-wrap {
     animation: none;
   }
 }
+.demo-tag + .demo-tag {
+  margin-left: 6px;
+}

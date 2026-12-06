@@ -1154,6 +1154,19 @@ export function ContentEditor({
             <h2>Search appearance</h2>
             {field("seoTitle", "SEO title (optional)")}
             {area("seoDescription", "SEO description (optional)", 3)}
+            <label className="checkbox">
+              <input
+                type="checkbox"
+                checked={!!c.hideFromSearch}
+                onChange={(e) => update("hideFromSearch", e.target.checked)}
+              />
+              Hide from search
+            </label>
+            <p className="small-note">
+              Asks search engines not to list this page and removes it from the
+              sitemap. Visitors can still open it. This is separate from the
+              demonstration flag, and takes effect when you publish.
+            </p>
           </section>
         </aside>
       </div>

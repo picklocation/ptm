@@ -1,9 +1,10 @@
 import Link from "next/link";
 import { notFound, permanentRedirect } from "next/navigation";
-import { publicContent } from "@/lib/store";
+import { publicContent, catalogueState } from "@/lib/store";
 import {
   stayDestinations,
   stayDestinationsWithStays,
+  stayDestinationHidden,
   staysForDestination,
   stayDestinationKey,
 } from "@/lib/stays";
@@ -18,15 +19,16 @@ export async function generateMetadata({ params }: Props) {
   const place = stayDestinations(items).find(
     (x) => x.slug === stayDestinationKey(destination),
   );
-  const hasStays = stayDestinationsWithStays(items).includes(
-    stayDestinationKey(destination),
-  );
+  const hasStays =
+    stayDestinationsWithStays(items).includes(
+      stayDestinationKey(destination),
+    ) && !stayDestinationHidden((await catalogueState()).items, destination);
   return {
     title: place ? `${place.name} Resorts & Stays` : "Destination not found",
     alternates: {
       canonical: `/resorts-and-stays/${stayDestinationKey(destination)}`,
     },
-    // No verified property yet: a near-empty page stays out of search.
+    // No verified property yet, or hidden by the owner: out of search.
     ...(hasStays ? {} : { robots: { index: false, follow: true } }),
   };
 }

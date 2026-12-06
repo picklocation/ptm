@@ -9,6 +9,7 @@ Approved by the owner on 7 December 2026 (overall direction). Target customers a
 | 1 | Unblock indexing: robots.txt, sitemap, per-page noindex, homepage canonical, admin exclusion, this plan | Built on branch `claude/seo-phase-1`; not merged |
 | 2 | Titles, descriptions, `lang="en-IN"`, social-share tags and default image for core and collection pages | Not started |
 | 3 | Redirects, structured data, internal links | Not started |
+| 1b | Per-record "Hide from search" setting (owner decision 8 Dec 2026) | Built on branch `claude/hide-from-search`; not merged |
 | 4 | Content for About, Contact, FAQs and priority destinations; Search Console | Not started |
 
 ## Findings that led to the plan (audit of 7 December 2026)

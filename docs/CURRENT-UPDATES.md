@@ -171,3 +171,9 @@ At the owner's request, photo uploads have no restriction on pixel size or aspec
 - Site-wide `noindex` now applies only outside production or when the catalogue is unavailable; sample detail pages keep their own `noindex`; all `/adminportal` pages are `noindex`; Resorts & Stays pages with no verified property are `noindex, follow`; homepage has a canonical tag.
 - No URLs renamed, no page content changed. Plan saved as `docs/SEO-PLAN.md`.
 
+### 8 December 2026: "Hide from search" setting (branch `claude/hide-from-search`, not merged)
+- New optional record field `hideFromSearch` (no migration; stored in the record's JSON). Admin → open a record → Search appearance → "Hide from search"; takes effect when the record is published. The content list shows a "Hidden from search" tag.
+- A hidden record's page is `noindex, follow` and is left out of `sitemap.xml`. It is independent of the `demo` flag: samples keep `noindex, nofollow` and are never listed.
+- Works for packages, road trips, destinations, resorts and individual stays. A Resorts & Stays listing page follows the destination record with the same slug, and that lookup includes sample records so it survives switching samples off.
+- No live record was changed. Proposed settings are in `docs/SEO-HIDE-PROPOSAL.md` for the owner's approval.
+
