@@ -177,3 +177,11 @@ At the owner's request, photo uploads have no restriction on pixel size or aspec
 - Works for packages, road trips, destinations, resorts and individual stays. A Resorts & Stays listing page follows the destination record with the same slug, and that lookup includes sample records so it survives switching samples off.
 - No live record was changed. Proposed settings are in `docs/SEO-HIDE-PROPOSAL.md` for the owner's approval.
 
+### 8 December 2026: SEO phase 2 (branch `claude/seo-phase-2`, not merged)
+- Search titles and descriptions for Home, About, Contact, FAQs, Plan my trip, International, India, Europe road trips, South India and Visa-free (`PAGE_SEO` in `src/lib/seo.ts`). The Europe description names only the two packages and their durations.
+- Collection H1s unchanged; the paragraph under five collection H1s is replaced by the approved subheadings (`catalogues` in `src/app/[section]/page.tsx`).
+- Social-share tags site-wide (Open Graph, Twitter card, `en_IN`) using the existing `/images/places/alleppey.webp`; pages with their own metadata repeat the image via `pageMeta()`. No new asset.
+- `<html lang="en-IN">`. The cookie settings dialog is only in the page while open (no stray "Cookie settings" heading in every page's HTML).
+- Unique descriptions for the Wayanad, Munnar, Vagamon, Ooty, Kodaikanal and Vattavada stay listings; other stay listings get a short generic one.
+- No prices, itineraries, package text, URLs or indexability settings changed.
+

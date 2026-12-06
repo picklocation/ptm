@@ -11,6 +11,7 @@ import "./globals.css";
 import { CookieConsent } from "@/components/cookie-consent";
 import { Header } from "@/components/header";
 import { catalogueState } from "@/lib/store";
+import { SHARE_IMAGE } from "@/lib/seo";
 import { gtmEnabled, gtmScript, gtmNoscript } from "@/lib/gtm";
 export const dynamic = "force-dynamic";
 export async function generateMetadata(): Promise<Metadata> {
@@ -22,6 +23,13 @@ export async function generateMetadata(): Promise<Metadata> {
     },
     description:
       "Personalised holidays, scenic Europe road trips and beautiful Kerala stays. Pick the place. We’ll plan the way.",
+    openGraph: {
+      type: "website",
+      siteName: "PickTheMap",
+      locale: "en_IN",
+      images: [SHARE_IMAGE],
+    },
+    twitter: { card: "summary_large_image", images: [SHARE_IMAGE.url] },
     robots:
       process.env.VERCEL_ENV === "production" &&
       !(await catalogueState()).unavailable
@@ -36,7 +44,7 @@ export default async function Layout({
 }) {
   const gtm = gtmEnabled();
   return (
-    <html lang="en">
+    <html lang="en-IN">
       {/* Google Tag Manager: as high in <head> as possible, per Google. */}
       {gtm && (
         <head>

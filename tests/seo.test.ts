@@ -149,3 +149,49 @@ test("a stay listing is hidden by its destination record, samples included", asy
   );
   assert.equal(stayDestinationHidden([rec({})], "ooty"), false);
 });
+
+test("core page titles and descriptions are within search limits and unique", async () => {
+  const { PAGE_SEO, HOME_SEO, PLAN_SEO, STAY_LISTING_SEO } =
+    await import("../src/lib/seo");
+  const all = [
+    ...Object.values(PAGE_SEO),
+    HOME_SEO,
+    PLAN_SEO,
+    ...Object.entries(STAY_LISTING_SEO).map(([k, d]) => ({
+      title: k,
+      description: d,
+    })),
+  ];
+  for (const p of Object.values(PAGE_SEO).concat(HOME_SEO, PLAN_SEO)) {
+    assert.ok(p.title.length <= 62, p.title);
+    assert.match(p.title, /PickTheMap/);
+  }
+  for (const p of all) assert.ok(p.description.length <= 155, p.description);
+  assert.equal(new Set(all.map((p) => p.description)).size, all.length);
+  assert.equal(Object.keys(PAGE_SEO).length, 8);
+});
+test("the Europe description states only facts about the packages", async () => {
+  const { PAGE_SEO } = await import("../src/lib/seo");
+  const d = PAGE_SEO["europe-road-trips"].description;
+  assert.doesNotMatch(d, /Paris|loop/i);
+  assert.match(d, /DISCOVER Europe \(7 days\)/);
+  assert.match(d, /Euro Drive \(11 days\)/);
+});
+test("pageMeta gives an absolute title, canonical and the existing share image", async () => {
+  const { pageMeta, SHARE_IMAGE } = await import("../src/lib/seo");
+  const m = pageMeta({
+    title: "T | PickTheMap",
+    description: "D",
+    path: "/x",
+  }) as any;
+  assert.deepEqual(m.title, { absolute: "T | PickTheMap" });
+  assert.equal(m.alternates.canonical, "/x");
+  assert.equal(m.openGraph.images[0].url, "/images/places/alleppey.webp");
+  assert.equal(SHARE_IMAGE.url, "/images/places/alleppey.webp");
+  assert.equal(m.openGraph.locale, "en_IN");
+  assert.equal(m.twitter.card, "summary_large_image");
+});
+test("the share image is a real file in the site", async () => {
+  const { existsSync } = await import("node:fs");
+  assert.ok(existsSync("public/images/places/alleppey.webp"));
+});

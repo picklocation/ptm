@@ -19,6 +19,7 @@ import {
 } from "@/components/destination-row";
 import { visaGuides } from "@/lib/visa-guides";
 import { Footer } from "@/components/footer";
+import { pageMeta, HOME_SEO } from "@/lib/seo";
 import { CatalogueStatus } from "@/components/catalogue-status";
 import { inCollection } from "@/lib/classification";
 import { placePhoto, placePhotoUrl } from "@/lib/place-photos";
@@ -45,7 +46,7 @@ const destinationCaptions: Record<string, string> = {
   Nepal: "Himalayan trails & valleys",
   "South India": "Hill stays & coastal escapes",
 };
-export const metadata = { alternates: { canonical: "/" } };
+export const metadata = pageMeta({ ...HOME_SEO, path: "/" });
 export const dynamic = "force-dynamic";
 export default async function Home() {
   const [items, s] = await Promise.all([publicContent(), settings()]);

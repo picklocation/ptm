@@ -1,14 +1,12 @@
 import Image from "next/image";
 import { EnquiryForm } from "@/components/enquiry-form";
 import { Footer } from "@/components/footer";
+import { pageMeta, PLAN_SEO } from "@/lib/seo";
 import { publicContent, settings } from "@/lib/store";
 import { photos } from "@/lib/seed-data";
 import { CatalogueStatus } from "@/components/catalogue-status";
 import { stayDestinations, stayDestinationKey } from "@/lib/stays";
-export const metadata = {
-  title: "Plan your personalised trip",
-  alternates: { canonical: "/plan-my-trip" },
-};
+export const metadata = pageMeta({ ...PLAN_SEO, path: "/plan-my-trip" });
 export const dynamic = "force-dynamic";
 export default async function Plan({
   searchParams,

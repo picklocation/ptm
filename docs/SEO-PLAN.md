@@ -7,7 +7,7 @@ Approved by the owner on 7 December 2026 (overall direction). Target customers a
 | Phase | Scope | State |
 | --- | --- | --- |
 | 1 | Unblock indexing: robots.txt, sitemap, per-page noindex, homepage canonical, admin exclusion, this plan | Built on branch `claude/seo-phase-1`; not merged |
-| 2 | Titles, descriptions, subheadings, `lang="en-IN"`, social-share tags and default image for core and collection pages | Wording drafted for owner review (this file); no code yet |
+| 2 | Titles, descriptions, subheadings, `lang="en-IN"`, social-share tags and default image for core and collection pages | Built on branch `claude/seo-phase-2` with the owner's adjustments; not merged |
 | 3 | Redirects, structured data, internal links | Not started |
 | 1b | Per-record "Hide from search" setting (owner decision 8 Dec 2026) | Built on branch `claude/hide-from-search`; not merged |
 | 4 | Content for About, Contact, FAQs and priority destinations; Search Console | Not started |
@@ -43,7 +43,7 @@ Owner decisions: keep the existing H1 headlines exactly as they are; add a descr
 | Plan my trip | `/plan-my-trip` | Plan Your Trip \| Request a Personalised Quote \| PickTheMap | Tell us where you'd like to go and when. PickTheMap replies with a personalised itinerary and quote. Sending an enquiry does not confirm a booking. | Big dreams. Little details. Let's talk travel. |
 | International | `/international-trips` | International Holiday Packages from India \| PickTheMap | Custom international holidays for Indian travellers, from Georgia and Azerbaijan to Southeast Asia and Europe. Choose a place and we plan the way. | International trips |
 | India | `/domestic-trips` | India Holiday Packages \| Kashmir, Kerala & More \| PickTheMap | Custom India holidays, from Kashmir's snow trails to Kerala's backwaters and Rajasthan's palaces, planned around your dates, pace and group. | Discover more of India |
-| Europe road trips | `/europe-road-trips` | Europe Self-Drive Road Trip Packages \| PickTheMap | Scenic Europe self-drive journeys that loop from Paris through several countries. See DISCOVER Europe and Euro Drive, planned and quoted for you. | Take the scenic route. |
+| Europe road trips | `/europe-road-trips` | Europe Self-Drive Road Trip Packages \| PickTheMap | Scenic Europe self-drive journeys with routes, stays and transport arranged. See DISCOVER Europe (7 days) and Euro Drive (11 days). | Take the scenic route. |
 | South India | `/south-india` | South India Holiday Packages \| PickTheMap | Misty hill stations, tea estates and backwaters: plan Munnar, Wayanad, Ooty, Kodaikanal and Vagamon at an unhurried pace, with stays arranged for you. | South India |
 | Visa-free | `/visa-free-destinations` | Visa-Free Countries for Indian Passport Holders \| PickTheMap | Destinations Indian passport holders can visit without a prior visa or on a free visa, with entry conditions explained and a last-checked date. | Visa-Free-destinations |
 

@@ -95,12 +95,17 @@ export function CookieConsent() {
     return () => window.removeEventListener(OPEN_SETTINGS_EVENT, openSettings);
   }, [openSettings]);
 
+  // The dialog exists only while it is open, so its heading is not part of
+  // every page's HTML. It closes through the native close() so focus returns
+  // to the control that opened it.
   useEffect(() => {
     const d = dialog.current;
-    if (!d) return;
-    if (settings && !d.open) d.showModal();
-    if (!settings && d.open) d.close();
+    if (settings && d && !d.open) d.showModal();
   }, [settings]);
+  const closeSettings = () => {
+    if (dialog.current?.open) dialog.current.close();
+    else setSettings(false);
+  };
 
   // The staff area never loads analytics, so it never asks.
   if (/^\/admin(portal)?(\/|$)/.test(path)) return null;
@@ -111,7 +116,7 @@ export function CookieConsent() {
     sendConsent(value);
     if (!value) clearAnalyticsCookies();
     setSaved(choice);
-    setSettings(false);
+    closeSettings();
   };
 
   const showBanner = ready && !saved && !settings;
@@ -157,70 +162,73 @@ export function CookieConsent() {
           </div>
         </section>
       )}
-      <dialog
-        ref={dialog}
-        className="cookie-dialog"
-        aria-labelledby="cookie-settings-title"
-        onClose={() => setSettings(false)}
-      >
-        <form
-          method="dialog"
-          onSubmit={(e) => {
-            e.preventDefault();
-            decide(analytics);
-          }}
+      {settings && (
+        <dialog
+          ref={dialog}
+          className="cookie-dialog"
+          aria-labelledby="cookie-settings-title"
+          onClose={() => setSettings(false)}
         >
-          <h2 id="cookie-settings-title">Cookie settings</h2>
-          <p>
-            Choose which cookies PickTheMap may use. You can change this at any
-            time from “Cookie settings” in the footer.
-          </p>
-          <div className="cookie-row">
-            <div>
-              <strong>Necessary cookies</strong>
-              <span>
-                Keep the website working, for example staff sign-in. Always on.
-              </span>
+          <form
+            method="dialog"
+            onSubmit={(e) => {
+              e.preventDefault();
+              decide(analytics);
+            }}
+          >
+            <h2 id="cookie-settings-title">Cookie settings</h2>
+            <p>
+              Choose which cookies PickTheMap may use. You can change this at
+              any time from “Cookie settings” in the footer.
+            </p>
+            <div className="cookie-row">
+              <div>
+                <strong>Necessary cookies</strong>
+                <span>
+                  Keep the website working, for example staff sign-in. Always
+                  on.
+                </span>
+              </div>
+              <input
+                type="checkbox"
+                checked
+                disabled
+                aria-label="Necessary cookies, always on"
+              />
             </div>
-            <input
-              type="checkbox"
-              checked
-              disabled
-              aria-label="Necessary cookies, always on"
-            />
-          </div>
-          <label className="cookie-row" htmlFor="cookie-analytics">
-            <div>
-              <strong>Analytics cookies</strong>
-              <span>
-                Google Analytics counts visits and pages so we can improve the
-                website. No name, phone or email is sent.
-              </span>
+            <label className="cookie-row" htmlFor="cookie-analytics">
+              <div>
+                <strong>Analytics cookies</strong>
+                <span>
+                  Google Analytics counts visits and pages so we can improve the
+                  website. No name, phone or email is sent.
+                </span>
+              </div>
+              <input
+                id="cookie-analytics"
+                type="checkbox"
+                checked={analytics}
+                onChange={(e) => setAnalytics(e.target.checked)}
+              />
+            </label>
+            <p className="cookie-note">
+              See the <Link href="/privacy">Privacy Policy</Link> for details.
+            </p>
+            <div className="cookie-actions">
+              <button type="submit" className="cookie-btn cookie-accept">
+                Save preferences
+              </button>
+              <button
+                type="button"
+                className="cookie-btn cookie-reject"
+                onClick={closeSettings}
+              >
+                Cancel
+              </button>
             </div>
-            <input
-              id="cookie-analytics"
-              type="checkbox"
-              checked={analytics}
-              onChange={(e) => setAnalytics(e.target.checked)}
-            />
-          </label>
-          <p className="cookie-note">
-            See the <Link href="/privacy">Privacy Policy</Link> for details.
-          </p>
-          <div className="cookie-actions">
-            <button type="submit" className="cookie-btn cookie-accept">
-              Save preferences
-            </button>
-            <button
-              type="button"
-              className="cookie-btn cookie-reject"
-              onClick={() => setSettings(false)}
-            >
-              Cancel
-            </button>
-          </div>
-        </form>
-      </dialog>
+          </form>
+        </dialog>
+      )}
     </>
   );
 }

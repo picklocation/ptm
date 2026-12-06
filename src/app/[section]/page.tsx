@@ -1,3 +1,4 @@
+import { pageMeta, PAGE_SEO } from "@/lib/seo";
 import { notFound, permanentRedirect } from "next/navigation";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -25,19 +26,19 @@ const catalogues: Record<
     kind: "destination",
     title: "South India",
     description:
-      "From Wayanad and Munnar to the coast: choose a place and make the journey your own.",
+      "Misty hill stations, tea estates, backwaters and the coast: Munnar, Wayanad, Ooty, Kodaikanal and Vagamon, planned at an unhurried pace.",
   },
   "international-trips": {
     kind: "holiday",
     title: "International trips",
     description:
-      "South Asia, Southeast Asia and Europe. Explore a holiday shaped around your favourite places.",
+      "Holidays beyond India, shaped around how you like to travel: Georgia and Azerbaijan, Southeast Asia, South Asia and Europe, with the pace and the stays planned for you.",
   },
   "domestic-trips": {
     kind: "holiday",
     title: "Discover more of India",
     description:
-      "Kashmir valleys, Rajasthan palaces, Kerala backwaters and everything in between.",
+      "Snow-lined valleys in Kashmir, palaces in Rajasthan, backwaters in Kerala and the hills in between, each journey planned around your dates and your pace.",
   },
   "resorts-and-villas": {
     kind: "resort",
@@ -49,7 +50,7 @@ const catalogues: Record<
     kind: "holiday",
     title: "Visa-Free-destinations",
     description:
-      "Travel inspiration for Indian passport holders, with entry conditions explained.",
+      "Where Indian passport holders can travel without a prior visa or on a free visa. Entry conditions are explained for each country, and rules change, so note the date we last checked.",
   },
   holidays: {
     kind: "holiday",
@@ -61,7 +62,7 @@ const catalogues: Record<
     kind: "road-trip",
     title: "Take the scenic route.",
     description:
-      "Explore Europe one beautiful stop at a time. Routes, stays and transport, thoughtfully arranged.",
+      "Self-drive journeys through Europe\u2019s lakes, mountain passes and old towns, with the route, the stays and the transport thoughtfully arranged.",
   },
   "kerala-resorts": {
     kind: "resort",
@@ -90,6 +91,8 @@ export async function generateMetadata({
   params: Promise<{ section: string }>;
 }) {
   const { section } = await params;
+  if (PAGE_SEO[section])
+    return pageMeta({ ...PAGE_SEO[section], path: `/${section}` });
   return {
     title: catalogues[section]?.title || titles[section] || "Page not found",
     alternates: { canonical: `/${section}` },
