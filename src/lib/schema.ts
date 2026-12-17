@@ -4,7 +4,7 @@
 export function siteSchema(
   origin: string,
   whatsapp: string,
-  instagram: string,
+  profiles: string[],
 ) {
   const digits = whatsapp.replace(/\D/g, "");
   const org: Record<string, unknown> = {
@@ -22,7 +22,8 @@ export function siteSchema(
         contactType: "customer service",
       },
     ];
-  if (/^https:\/\//.test(instagram)) org.sameAs = [instagram];
+  const sameAs = profiles.filter((u) => /^https:\/\//.test(u));
+  if (sameAs.length) org.sameAs = sameAs;
   return {
     "@context": "https://schema.org",
     "@graph": [

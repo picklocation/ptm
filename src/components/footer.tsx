@@ -21,9 +21,7 @@ export async function Footer() {
           <Link href="/international-trips">International trips</Link>
           <Link href="/domestic-trips">Domestic trips</Link>
           <Link href="/south-india">South India</Link>
-          <Link href="/visa-free-destinations">
-            Visa-Free-destinations
-          </Link>
+          <Link href="/visa-free-destinations">Visa-Free-destinations</Link>
           <Link href="/europe-road-trips">Europe road trips</Link>
           <Link href="/resorts-and-stays">Resorts & Stays</Link>
           <Link href="/destinations">Destinations</Link>
@@ -48,10 +46,20 @@ export async function Footer() {
               Chat on WhatsApp ↗
             </a>
           )}
-          {s.instagram && (
-            <a href={s.instagram} target="_blank" rel="noreferrer">
-              Instagram ↗
-            </a>
+          {(
+            [
+              ["Instagram", s.instagram],
+              ["LinkedIn", s.linkedin],
+              ["X", s.x],
+              ["Threads", s.threads],
+            ] as const
+          ).map(
+            ([name, url]) =>
+              url && (
+                <a key={name} href={url} target="_blank" rel="noreferrer">
+                  {name} ↗
+                </a>
+              ),
           )}
           <Link href="/plan-my-trip" className="text-link">
             Tell us your travel idea ↗

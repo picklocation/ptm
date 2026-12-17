@@ -16,6 +16,14 @@ const schema = z.object({
     z.url().refine((s) => s.startsWith("https://")),
     z.literal(""),
   ]),
+  ...Object.fromEntries(
+    (["linkedin", "x", "threads"] as const).map((k) => [
+      k,
+      z
+        .union([z.url().refine((s) => s.startsWith("https://")), z.literal("")])
+        .default(""),
+    ]),
+  ),
   about: z.string().max(20000),
   privacy: z.string().max(30000),
   terms: z.string().max(30000),

@@ -190,7 +190,7 @@ export default async function Home() {
             siteSchema(
               new URL(process.env.SITE_URL || "http://localhost:3000").origin,
               s.whatsapp,
-              s.instagram,
+              [s.instagram, s.linkedin, s.x, s.threads],
             ),
           ),
         }}

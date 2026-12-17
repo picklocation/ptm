@@ -51,12 +51,21 @@ export function SettingsEditor({ initial }: { initial: Settings }) {
                 "address",
                 "instagram",
                 "facebook",
+                "linkedin",
+                "x",
+                "threads",
               ] as const
             ).map((k) => (
               <label className="field" key={k}>
                 {k === "whatsapp"
                   ? "WhatsApp number (digits with country code, no +)"
-                  : k}
+                  : k === "linkedin"
+                    ? "LinkedIn page (full https:// link)"
+                    : k === "x"
+                      ? "X profile (full https:// link)"
+                      : k === "threads"
+                        ? "Threads profile (full https:// link)"
+                        : k}
                 <input
                   value={s[k]}
                   onChange={(e) => setS({ ...s, [k]: e.target.value })}

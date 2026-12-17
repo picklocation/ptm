@@ -131,6 +131,9 @@ export type Settings = {
   address: string;
   instagram: string;
   facebook: string;
+  linkedin: string;
+  x: string;
+  threads: string;
   about: string;
   privacy: string;
   terms: string;
@@ -165,6 +168,9 @@ export const defaultSettings: Settings = {
   address: "",
   instagram: "",
   facebook: "",
+  linkedin: "",
+  x: "",
+  threads: "",
   about: "",
   privacy: "",
   terms: "",
